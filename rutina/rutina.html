@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutina Upper Lower</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .workout-card {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .workout-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.2);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .upper-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        }
+        
+        .lower-header {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+        
+        .day-title {
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .day-subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .muscle-section {
+            padding: 25px 30px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .muscle-section:last-child {
+            border-bottom: none;
+        }
+        
+        .muscle-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .muscle-icon {
+            font-size: 1.8em;
+            margin-right: 15px;
+            padding: 10px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+        
+        .exercise-grid {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .exercise-item {
+            background: #f8f9ff;
+            border: 2px solid #e8ecff;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .exercise-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .exercise-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .exercise-name {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .exercise-info {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .series-badge, .rir-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .series-badge {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+        }
+        
+        .rir-badge {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            color: white;
+        }
+        
+        .tracking-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-label {
+            display: block;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-align: center;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .notes-field {
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            font-size: 0.95em;
+            background: white;
+            transition: all 0.3s ease;
+            resize: none;
+            height: 45px;
+        }
+        
+        .notes-field:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .print-section {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .print-btn {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 184, 148, 0.3);
+        }
+        
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 184, 148, 0.4);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .workout-card {
+                box-shadow: none;
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+            
+            .print-section {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tracking-section {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .exercise-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .day-title {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- DÍA 1: UPPER -->
+    <div class="workout-card">
+        <div class="card-header upper-header">
+            <div class="day-title">DÍA 1 - UPPER</div>
+            <div class="day-subtitle">Tren Superior • Enfoque Pecho</div>
+        </div>
+        
+        <!-- PECHO -->
+        <div class="muscle-section">
+            <div class="muscle-title">
+                <span class="muscle-icon">💪</span>
+                PECHO
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Aperturas para pecho medio</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Press declinado con mancuernas</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ESPALDA -->
+        <div class="muscle-section">
+            <div class="muscle-title">
+                <span class="muscle-icon">🔥</span>
+                ESPALDA
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Dominadas</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Remo T</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- HOMBROS -->
+        <div class="muscle-section">
+            <div class="muscle-title">
+                <span class="muscle-icon">🏋️</span>
+                HOMBROS
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Elevaciones laterales en polea</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">3 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Press militar</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Hombro posterior</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">1 Serie</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TRÍCEPS -->
+        <div class="muscle-section">
+            <div class="muscle-title">
+                <span class="muscle-icon">🔨</span>
+                TRÍCEPS
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Extensión de trícep</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Rompe cráneo en polea</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BÍCEPS -->
+        <div class="muscle-section">
+            <div class="muscle-title">
+                <span class="muscle-icon">💪</span>
+                BÍCEPS
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Curl predicador</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Curl bayesian en polea</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DÍA 2: LOWER -->
+    <div class="workout-card">
+        <div class="card-header lower-header">
+            <div class="day-title">DÍA 2 - LOWER</div>
+            <div class="day-subtitle">Tren Inferior • Piernas Completas</div>
+        </div>
+        
+        <!-- PIERNAS -->
+        <div class="muscle-section">
+            <div class="muscle-title">
+                <span class="muscle-icon">🦵</span>
+                PIERNAS
+            </div>
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Sentadilla</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Hip thrust</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Extensión de cuádricep</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Peso muerto</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <div class="exercise-header">
+                        <div class="exercise-name">Curl femoral acostado</div>
+                        <div class="exercise-info">
+                            <span class="series-badge">2 Series</span>
+                            <span class="rir-badge">RIR 0</span>
+                        </div>
+                    </div>
+                    <div class="tracking-section">
+                        <div class="input-group">
+                            <label class="input-label">Peso (kg)</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Reps</label>
+                            <input type="number" class="input-field" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Notas</label>
+                            <textarea class="notes-field" placeholder="Observaciones..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BOTÓN DE DESCARGA -->
+    <div class="print-section">
+        <button class="print-btn" onclick="window.print()">📄 Descargar como PDF</button>
+        <p style="margin-top: 15px; color: #666; font-size: 0.9em;">
+            Haz clic para generar un PDF descargable de tu rutina
+        </p>
+    </div>
+</body>
+</html>
